@@ -16,25 +16,25 @@ module Babushka
     end
 
     def self.detect_using_release_file
-      if File.exists?('/etc/debian_version')
+      if File.exist?('/etc/debian_version')
         detect_debian_derivative
-      elsif File.exists?('/etc/arch-release')
+      elsif File.exist?('/etc/arch-release')
         ArchSystemProfile
-      elsif File.exists?('/etc/fedora-release')
+      elsif File.exist?('/etc/fedora-release')
         FedoraSystemProfile
-      elsif File.exists?('/etc/centos-release')
+      elsif File.exist?('/etc/centos-release')
         CentOSSystemProfile
-      elsif File.exists?('/etc/redhat-release')
+      elsif File.exist?('/etc/redhat-release')
         RedhatSystemProfile
-      elsif File.exists?('/etc/SuSE-release')
+      elsif File.exist?('/etc/SuSE-release')
         SuseSystemProfile
       end
     end
 
     def self.detect_debian_derivative
-      if File.exists?('/etc/lsb-release') && File.read('/etc/lsb-release')[/ubuntu/i]
+      if File.exist?('/etc/lsb-release') && File.read('/etc/lsb-release')[/ubuntu/i]
         UbuntuSystemProfile
-      elsif File.exists?('/etc/os-release') && File.read('/etc/os-release')[/ID=raspbian/]
+      elsif File.exist?('/etc/os-release') && File.read('/etc/os-release')[/ID=raspbian/]
         RaspbianSystemProfile
       else
         DebianSystemProfile

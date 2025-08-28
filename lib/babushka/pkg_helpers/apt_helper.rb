@@ -12,7 +12,7 @@ module Babushka
 
     def update_pkg_lists_if_required
       wait_for_dpkg
-      if !File.exists? '/var/lib/apt/lists/lock'
+      if !File.exist? '/var/lib/apt/lists/lock'
         update_pkg_lists "Looks like apt hasn't been used on this system yet. Updating"
       else
         super
@@ -39,6 +39,7 @@ module Babushka
     private
 
     def has_pkg? pkg
+      puts "pkg.name == #{pkg.name}"
       pkg_name = pkg.name.sub(/\=.*$/, '') # Strip versions like git=1.7.11
       wait_for_dpkg
       status = raw_shell("dpkg -s #{pkg_name}").stdout.val_for('Status')

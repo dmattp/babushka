@@ -15,7 +15,7 @@ dep 'rubygems', :version do
     %w[cache ruby specs].each {|name| ('~/.gem' / name).mkdir }
     cd cmd_dir('ruby') do
       %w[gem1.8 gem18].each do |file|
-        if File.exists? file
+        if File.exist? file
           shell "ln -sf #{file} gem", :sudo => !File.writable_real?(which('ruby'))
         end
       end

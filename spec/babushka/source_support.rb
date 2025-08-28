@@ -4,7 +4,7 @@ def make_source_remote name = 'test'
   path = tmp_prefix / 'sources' / name
   remote_path = tmp_prefix / 'source_remotes' / name
   [path, name, "file://#{remote_path}"].tap {|source|
-    unless File.exists?(remote_path / '.git')
+    unless File.exist?(remote_path / '.git')
       Babushka::ShellHelpers.shell %Q{
         mkdir -p "#{remote_path}" &&
         cd "#{remote_path}" &&

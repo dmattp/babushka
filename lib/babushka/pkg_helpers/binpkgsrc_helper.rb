@@ -11,7 +11,7 @@ module Babushka
 
     # TODO can this be removed?
     def update_pkg_lists_if_required
-      if !File.exists? pkg_list_dir
+      if !File.exist? pkg_list_dir
         update_pkg_lists "Looks like pkg summary hasn't been fetched on this system yet. Updating"
       else
         super

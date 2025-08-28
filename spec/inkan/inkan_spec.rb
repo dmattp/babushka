@@ -154,7 +154,7 @@ RSpec.describe "Inkan" do
     it "doesn't write the file" do
       inkan.print "foo bar baz"
       inkan.render
-      expect(File.exists?('/tmp/spec.txt')).to be_falsey
+      expect(File.exist?('/tmp/spec.txt')).to be_falsey
     end
   end
 

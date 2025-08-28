@@ -33,9 +33,9 @@ module Babushka
     def render_erb erb, opts = {}
       if (path = erb_path_for(erb)).nil?
         log_error "If you use #render_erb within a dynamically defined dep, you have to give the full path to the erb template."
-      elsif !File.exists?(path)
+      elsif !File.exist?(path)
         log_error "Couldn't find erb to render at #{path}."
-      elsif File.exists?(path)
+      elsif File.exist?(path)
         Renderable.new(opts[:to]).render(path, opts.merge(:context => self)).tap {|result|
           if result
             log "Rendered #{opts[:to]}."

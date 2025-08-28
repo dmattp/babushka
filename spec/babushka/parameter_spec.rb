@@ -65,7 +65,7 @@ RSpec.describe Babushka::Parameter do
 
   describe "#to_str" do
     it "should delegate to the value" do
-      expect(File.exists?(Babushka::Parameter.new(:path, "/bin"))).to be_truthy
+      expect(File.exist?(Babushka::Parameter.new(:path, "/bin"))).to be_truthy
     end
     it "should fail when the value itself would fail" do
       parameter = Babushka::Parameter.new(:path, 3065)
@@ -77,7 +77,7 @@ RSpec.describe Babushka::Parameter do
         "Can't coerce 3065:Integer into a String"
       end
       expect {
-        File.exists?(parameter)
+        File.exist?(parameter)
       }.to raise_error(TypeError, message)
     end
   end
